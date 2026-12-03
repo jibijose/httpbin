@@ -74,8 +74,9 @@ public class BusyService {
       while (System.currentTimeMillis() < endTimeMillis) {
         long startTime = System.currentTimeMillis();
         long busyEndTime = Math.min(startTime + runSlotMillis, endTimeMillis);
-        while (System.currentTimeMillis() < busyEndTime) {
-          // Busy-wait to consume CPU for the active portion of the slot.
+        long currentTime = startTime;
+        while (currentTime < busyEndTime) {
+          currentTime = System.currentTimeMillis();
         }
         long remainingMillis = endTimeMillis - System.currentTimeMillis();
         if (idleSlotMillis > 0 && remainingMillis > 0) {
