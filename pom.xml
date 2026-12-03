@@ -11,7 +11,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.1.0</version>
+        <version>4.2.0</version>
         <relativePath />
     </parent>
 
@@ -28,9 +28,9 @@
         <swagger.version>3.0.0</swagger.version>
         <hamcrest.version>3.0</hamcrest.version>
         <powermock.version>2.0.9</powermock.version>
-        <junit-jupiter.version>6.1.0-M1</junit-jupiter.version>
-        <lombok.version>1.18.42</lombok.version>
-        <jacoco.version>0.8.15</jacoco.version>
+        <junit-jupiter.version>6.2.0-M1</junit-jupiter.version>
+        <lombok.version>1.18.48</lombok.version>
+        <jacoco.version>0.8.16</jacoco.version>
         <jacoco.it.execution.data.file>${project.build.directory}/coverage-reports/jacoco-it.exec
         </jacoco.it.execution.data.file>
         <jacoco.ut.execution.data.file>${project.build.directory}/coverage-reports/jacoco-ut.exec
@@ -39,13 +39,11 @@
         <maven.checkstyle.plugin.version>3.6.0</maven.checkstyle.plugin.version>
         <fmt.maven.plugin.version>2.29</fmt.maven.plugin.version>
         <duplicate.finder.plugin.version>2.0.1</duplicate.finder.plugin.version>
-        <maven.compiler.plugin.version>3.15.0</maven.compiler.plugin.version>
+        <maven.compiler.plugin.version>3.16.0</maven.compiler.plugin.version>
         <kongchen.swagger.plugin.version>3.1.8</kongchen.swagger.plugin.version>
-        <swagger.codegen.maven.plugin>3.0.35</swagger.codegen.maven.plugin>
-        <surefire.plugin.version>3.6.0-M1</surefire.plugin.version>
+        <surefire.plugin.version>3.6.1</surefire.plugin.version>
         <coveralls.plugin.version>4.3.0</coveralls.plugin.version>
-        <commons.version>2.21.0</commons.version>
-        <mockito.version>4.3.1</mockito.version>
+        <commons.version>2.22.0</commons.version>
     </properties>
 
     <organization>
@@ -312,6 +310,13 @@
                         <sourceDirectory>module1/src/main/resources</sourceDirectory>
                     </sourceDirectories>
                 </configuration>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.apache.maven</groupId>
+                        <artifactId>maven-core</artifactId>
+                        <version>3.9.9</version>
+                    </dependency>
+                </dependencies>
             </plugin>
             <plugin>
                 <groupId>com.github.kongchen</groupId>
