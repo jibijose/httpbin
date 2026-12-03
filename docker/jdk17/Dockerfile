@@ -1,6 +1,6 @@
 FROM eclipse-temurin:17-jdk AS builder
 
-ARG MVN_VERSION=3.9.11
+ARG MVN_VERSION=3.9.16
 
 RUN wget https://dlcdn.apache.org/maven/maven-3/${MVN_VERSION}/binaries/apache-maven-${MVN_VERSION}-bin.tar.gz --quiet -O /opt/apache-maven-${MVN_VERSION}-bin.tar.gz && \
         tar -xzf /opt/apache-maven-${MVN_VERSION}-bin.tar.gz -C /opt && \
