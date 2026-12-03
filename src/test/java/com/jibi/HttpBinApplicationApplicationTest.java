@@ -28,6 +28,6 @@ class HttpBinApplicationApplicationTest {
    */
   @Test
   void testMain() throws Exception {
-    assertDoesNotThrow(() -> HttpBinApplication.main(new String[] {}));
+    assertDoesNotThrow(() -> HttpBinApplication.main(new String[] {"--server.port=0"}));
   }
 }
