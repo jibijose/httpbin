@@ -9,44 +9,54 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
-/** The type Delay controller test. */
+/**
+ * The type Delay controller test.
+ */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class DelayControllerTest {
-  @LocalServerPort private int port;
+    @LocalServerPort
+    private int port;
 
-  @Autowired private RestTemplate restTemplate;
+    @Autowired
+    private RestClient restClient;
 
-  private String hostUrl = "http://localhost";
+    private String hostUrl = "http://localhost";
 
-  /** Test delay constant. */
-  @ParameterizedTest
-  @CsvSource({"millis,10", "seconds,1", "minutes,0", "unknown,1"})
-  void testDelayConstant(String unit, int time) {
-    String baseUrl = hostUrl + ":" + port + "/delay/";
-    String url = baseUrl + unit + "/" + time;
-    ResponseEntity<Void> response = restTemplate.getForEntity(url, Void.class);
-    assertEquals(response.getStatusCode(), HttpStatus.OK);
-  }
+    /**
+     * Test delay constant.
+     */
+    @ParameterizedTest
+    @CsvSource({"millis,10", "seconds,1", "minutes,0", "unknown,1"})
+    void testDelayConstant(String unit, int time) {
+        String baseUrl = hostUrl + ":" + port + "/delay/";
+        String url = baseUrl + unit + "/" + time;
+        ResponseEntity<Void> response = restClient.get().uri(url).retrieve().toBodilessEntity();
+        assertEquals(response.getStatusCode(), HttpStatus.OK);
+    }
 
-  /** Test delay random. */
-  @ParameterizedTest
-  @CsvSource({"millis,10", "seconds,1", "minutes,0", "unknown,1"})
-  void testDelayRandom(String unit, int time) {
-    String baseUrl = hostUrl + ":" + port + "/delay/";
-    String url = baseUrl + "/random/" + unit + "/" + time;
-    ResponseEntity<Void> response = restTemplate.getForEntity(url, Void.class);
-    assertEquals(response.getStatusCode(), HttpStatus.OK);
-  }
+    /**
+     * Test delay random.
+     */
+    @ParameterizedTest
+    @CsvSource({"millis,10", "seconds,1", "minutes,0", "unknown,1"})
+    void testDelayRandom(String unit, int time) {
+        String baseUrl = hostUrl + ":" + port + "/delay/";
+        String url = baseUrl + "/random/" + unit + "/" + time;
+        ResponseEntity<Void> response = restClient.get().uri(url).retrieve().toBodilessEntity();
+        assertEquals(response.getStatusCode(), HttpStatus.OK);
+    }
 
-  /** Test delay random range. */
-  @ParameterizedTest
-  @CsvSource({"millis,10", "seconds,1", "minutes,0", "unknown,1"})
-  void testDelayRandomRange(String unit, int maxTime) {
-    String baseUrl = hostUrl + ":" + port + "/delay/";
-    String url = baseUrl + "/random/" + unit + "/range/0/" + maxTime;
-    ResponseEntity<Void> response = restTemplate.getForEntity(url, Void.class);
-    assertEquals(response.getStatusCode(), HttpStatus.OK);
-  }
+    /**
+     * Test delay random range.
+     */
+    @ParameterizedTest
+    @CsvSource({"millis,10", "seconds,1", "minutes,0", "unknown,1"})
+    void testDelayRandomRange(String unit, int maxTime) {
+        String baseUrl = hostUrl + ":" + port + "/delay/";
+        String url = baseUrl + "/random/" + unit + "/range/0/" + maxTime;
+        ResponseEntity<Void> response = restClient.get().uri(url).retrieve().toBodilessEntity();
+        assertEquals(response.getStatusCode(), HttpStatus.OK);
+    }
 }
