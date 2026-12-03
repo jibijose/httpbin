@@ -8,14 +8,14 @@ import org.springframework.web.client.RestClient;
 @Configuration
 public class TestConfig {
 
-    @Bean
-    public RestClient restClient() {
-        return RestClient.builder()
-                .defaultStatusHandler(
-                        HttpStatusCode::isError,
-                        (request, response) -> {
-                            // NEVER treat status as error
-                        })
-                .build();
-    }
+  @Bean
+  public RestClient restClient() {
+    return RestClient.builder()
+        .defaultStatusHandler(
+            HttpStatusCode::isError,
+            (request, response) -> {
+              // NEVER treat status as error
+            })
+        .build();
+  }
 }
