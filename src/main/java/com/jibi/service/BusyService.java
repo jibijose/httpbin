@@ -11,8 +11,8 @@ import org.springframework.stereotype.Service;
 @Slf4j
 public class BusyService {
 
-  private static int SLOTS = 1000;
-  private static int CORES = Runtime.getRuntime().availableProcessors();
+  private static final long SLOT_MILLIS = 100L;
+  private static final int CORES = Runtime.getRuntime().availableProcessors();
 
   /**
    * Run in all processors.
@@ -63,19 +63,29 @@ public class BusyService {
     /** Run processor. */
     @Override
     public void run() {
-      long runSlotMillis = percentage * seconds * 1000 / SLOTS / 100;
-      long idleSlotMillis = (100 - percentage) * seconds * 1000 / SLOTS / 100;
+      if (seconds <= 0) {
+        return;
+      }
+      int clampedPercentage = Math.max(0, Math.min(100, percentage));
+      long runSlotMillis = clampedPercentage * SLOT_MILLIS / 100;
+      long idleSlotMillis = SLOT_MILLIS - runSlotMillis;
+      long endTimeMillis = System.currentTimeMillis() + seconds * 1000L;
 
-      for (int iCount = 0; iCount < SLOTS; iCount++) {
+      while (System.currentTimeMillis() < endTimeMillis) {
         long startTime = System.currentTimeMillis();
-        try {
-          long diffTime = System.currentTimeMillis() - startTime;
-          while (diffTime < runSlotMillis) {
-            diffTime = System.currentTimeMillis() - startTime;
+        long busyEndTime = Math.min(startTime + runSlotMillis, endTimeMillis);
+        while (System.currentTimeMillis() < busyEndTime) {
+          // Busy-wait to consume CPU for the active portion of the slot.
+        }
+        long remainingMillis = endTimeMillis - System.currentTimeMillis();
+        if (idleSlotMillis > 0 && remainingMillis > 0) {
+          try {
+            Thread.sleep(Math.min(idleSlotMillis, remainingMillis));
+          } catch (InterruptedException interruptedException) {
+            Thread.currentThread().interrupt();
+            log.warn("Thread is interrupted", interruptedException);
+            return;
           }
-          Thread.sleep(idleSlotMillis);
-        } catch (InterruptedException interruptedException) {
-          log.warn("Thread is interrupted", interruptedException);
         }
       }
     }
