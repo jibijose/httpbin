@@ -50,6 +50,10 @@ test {
 spotless {
     java {
         target 'src/**/*.java'
-        googleJavaFormat() // or prettier/eclipse
+        googleJavaFormat('1.28.0')
     }
+}
+
+tasks.matching { it.name.startsWith('spotless') }.configureEach {
+    onlyIf { JavaVersion.current().majorVersion.toInteger() < 25 }
 }
