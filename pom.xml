@@ -155,11 +155,6 @@
             <version>${jacoco.version}</version>
         </dependency>
         <dependency>
-            <groupId>org.eluder.coveralls</groupId>
-            <artifactId>coveralls-maven-plugin</artifactId>
-            <version>${coveralls.plugin.version}</version>
-        </dependency>
-        <dependency>
             <groupId>tools.jackson.dataformat</groupId>
             <artifactId>jackson-dataformat-xml</artifactId>
             <version>3.3.0</version>
